@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: transfers
+      POSTGRES_USER: transfers
+      POSTGRES_PASSWORD: transfers
+    ports:
+      - "5432:5432"
+
+  minio:
+    # MinIO removed its own images from Docker Hub in 2026; Chainguard publishes a free build.
+    image: cgr.dev/chainguard/minio:latest
+    command: server /tmp/data
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"

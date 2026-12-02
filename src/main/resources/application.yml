@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: expiring-transfers
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/transfers}
+    username: ${DB_USER:transfers}
+    password: ${DB_PASSWORD:transfers}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  mvc:
+    problemdetails:
+      enabled: true
+
+storage:
+  bucket: ${STORAGE_BUCKET:transfers}
+  endpoint: ${STORAGE_ENDPOINT:http://localhost:9000}
+  region: ${STORAGE_REGION:eu-south-1}
+  access-key: ${STORAGE_ACCESS_KEY:minioadmin}
+  secret-key: ${STORAGE_SECRET_KEY:minioadmin}
+  path-style: ${STORAGE_PATH_STYLE:true}
+  create-bucket: ${STORAGE_CREATE_BUCKET:true}
+
+transfers:
+  max-total-bytes: 2147483648
+  default-expiry: P7D
+  grace-window: P14D
+  restore-extension: P7D
+  upload-url-ttl: PT15M
+  download-url-ttl: PT5M
+  jobs:
+    enabled: true
+    batch-size: 100
+    expiry-interval: PT1M
+    purge-interval: PT10M
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
